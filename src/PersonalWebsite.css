@@ -86,11 +86,12 @@ body {
 }
 
 .title {
-  display: none;
+  font-size: 0.95rem;
+  color: #555;
 }
 
-.affiliation {
-  display: none;
+.personal-website section {
+  scroll-margin-top: 104px;
 }
 
 /* Basic Information Styles */
@@ -141,11 +142,6 @@ body {
 .profile-link:hover {
   color: #1d4ed8;
   text-decoration: underline;
-}
-
-.link-separator {
-  color: #6b7280;
-  font-weight: normal;
 }
 
 .contact-info-left {
@@ -204,6 +200,10 @@ body {
   font-size: 1.1rem;
   line-height: 1.8;
   color: #555;
+}
+
+.info-card p + p {
+  margin-top: 0.8em;
 }
 
 .info-card p a {
@@ -331,17 +331,37 @@ body {
   color: #667eea;
 }
 
-.pdf-link {
-  color: #667eea;
-  text-decoration: none;
-  font-size: 1rem;
-  font-weight: 600;
-  margin-left: 8px;
+.contribution-note {
+  margin: -18px 0 24px;
+  font-size: 0.9rem;
+  color: #666;
 }
 
-.pdf-link:hover {
-  color: #764ba2;
-  text-decoration: underline;
+.publication-resource {
+  display: inline-block;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+
+.publication-resource img {
+  height: 20px;
+}
+
+.publication-track {
+  display: block;
+  font-size: 0.85rem;
+  text-align: right;
+}
+
+.publication-extension {
+  margin: 6px 0 0 25px;
+  padding-left: 12px;
+  border-left: 2px solid #667eea;
+  color: #555;
+}
+
+.publication-extension .publication-authors-compact {
+  margin-left: 0;
 }
 
 .publication-venue-year {
@@ -412,6 +432,16 @@ body {
   border-radius: 6px;
   flex-shrink: 0;
   transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.company-wordmark {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  color: #2c3e50;
+  font-size: 0.75rem;
+  line-height: 1.15;
+  font-weight: 700;
 }
 
 .logo-img-compact:hover {
@@ -487,7 +517,7 @@ body {
 }
 
 /* Responsive Design */
-@media (max-width: 768px) {
+@media (max-width: 860px) {
   .header-content {
     flex-direction: column;
     gap: 15px;
@@ -500,6 +530,7 @@ body {
   
   .navigation {
     justify-content: center;
+    gap: 10px;
   }
   
   .nav-button {
@@ -511,8 +542,8 @@ body {
     font-size: 1.6rem;
   }
   
-  .title {
-    font-size: 1.2rem;
+  .personal-website section {
+    scroll-margin-top: 150px;
   }
   
   .profile-container {
@@ -542,36 +573,35 @@ body {
   }
   
   .publication-header {
-    flex-direction: row;
-    flex-wrap: nowrap;
-    align-items: baseline;
-    gap: 6px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 2px 6px;
   }
-  
-  .publication-number {
-    flex-shrink: 0;
-    white-space: nowrap;
-  }
-  
-  .publication-title-compact {
-    flex: 1;
-    min-width: 0;
-    overflow-wrap: break-word;
-    word-break: break-word;
-  }
-  
+
   .publication-venue-year {
+    grid-column: 2;
     margin-left: 0;
-    font-size: 1rem;
-    flex-shrink: 0;
-    white-space: nowrap;
+    font-size: 0.95rem;
   }
-  
-  .publication-authors-compact {
+
+  .publication-track {
+    display: inline;
+  }
+
+  .publication-track::before {
+    content: ' · ';
+  }
+
+  .publication-authors-compact,
+  .publication-extension {
     margin-left: 0;
     font-size: 0.9rem;
   }
-  
+
+  .info-card {
+    text-align: left;
+  }
+
   .section-title {
     font-size: 2rem;
   }
@@ -622,28 +652,32 @@ body {
   }
 }
 
-@media (max-width: 480px) {
-  .navigation {
+@media (max-width: 540px) {
+  .header-content {
     gap: 10px;
   }
-  
+
+  .navigation {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+    max-width: 360px;
+    gap: 6px 10px;
+  }
+
+  .personal-website section {
+    scroll-margin-top: 182px;
+  }
+
   .nav-button {
-    padding: 6px 12px;
+    padding: 6px;
     font-size: 0.8rem;
   }
-  
+
   .name {
     font-size: 1.4rem;
   }
-  
-  .title {
-    font-size: 1rem;
-  }
-  
-  .affiliation {
-    font-size: 0.9rem;
-  }
-  
+
   .info-card,
   .contact-card,
   .interests {
@@ -668,22 +702,8 @@ body {
     font-size: 0.85rem;
   }
   
-  .publication-venue-year {
-    font-size: 0.9rem;  
-    margin-left: 0;
-    flex-basis: 100%;
-    margin-top: 2px;
-  }
-  
-  .publication-header {
-    flex-wrap: wrap !important;
-  }
-  
-  .publication-title-compact {
-    font-size: 1rem;
-  }
-  
+  .publication-title-compact,
   .publication-number {
     font-size: 1rem;
   }
-} 
+}
